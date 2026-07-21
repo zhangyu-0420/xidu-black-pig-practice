@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>寻访硒都黑猪 | 大学生社会实践宣传网页</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif; color: #333; line-height: 1.75; background: #fffaf6; }
+    a { text-decoration: none; color: inherit; }
+    .container { width: min(1120px, 92%); margin: 0 auto; }
+    header { position: sticky; top: 0; z-index: 99; background: rgba(255,255,255,.94); backdrop-filter: blur(10px); box-shadow: 0 2px 18px rgba(143,28,28,.08); }
+    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; color: #7a231c; font-size: 20px; }
+    .logo span { width: 36px; height: 36px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: linear-gradient(135deg,#7a231c,#d88933); color: #fff; }
+    .nav-links { display: flex; gap: 22px; font-size: 15px; color: #555; flex-wrap: wrap; }
+    .nav-links a:hover { color: #a63a24; }
+    .hero { min-height: 620px; display: flex; align-items: center; background: linear-gradient(110deg, rgba(70,26,16,.88), rgba(153,76,30,.68)), url("https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat; color: #fff; }
+    .hero-content { max-width: 820px; padding: 86px 0; }
+    .tag { display: inline-block; padding: 8px 18px; border-radius: 999px; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.35); margin-bottom: 22px; font-size: 15px; }
+    .hero h1 { font-size: clamp(38px,6vw,66px); line-height: 1.18; margin-bottom: 24px; letter-spacing: 2px; }
+    .hero p { font-size: 20px; margin-bottom: 24px; opacity: .96; max-width: 760px; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 34px; }
+    .hero-meta span { padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.28); font-size: 14px; }
+    .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn { display: inline-block; padding: 13px 26px; border-radius: 999px; font-weight: 600; transition: .25s; }
+    .btn-primary { background: #fff; color: #7a231c; }
+    .btn-outline { border: 1px solid rgba(255,255,255,.7); color: #fff; }
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(0,0,0,.18); }
+    section { padding: 86px 0; }
+    .section-title { text-align: center; margin-bottom: 48px; }
+    .section-title small { color: #b85c22; font-weight: 700; letter-spacing: 2px; }
+    .section-title h2 { font-size: 34px; margin-top: 8px; color: #222; }
+    .section-title p { max-width: 760px; margin: 12px auto 0; color: #666; }
+    .section-title::after { content: ""; display: block; width: 74px; height: 4px; border-radius: 999px; background: linear-gradient(90deg,#7a231c,#d88933); margin: 22px auto 0; }
+    .reveal { opacity: 0; transform: translateY(22px); transition: .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+    .feature-panel { display: grid; grid-template-columns: 1.1fr .9fr; gap: 26px; align-items: stretch; margin-top: 34px; }
+    .feature-copy { background: linear-gradient(135deg,#6d241d,#b95f28); color: #fff; border-radius: 28px; padding: 36px; box-shadow: 0 18px 42px rgba(122,35,28,.2); }
+    .feature-copy h3 { font-size: 28px; margin-bottom: 14px; }
+    .feature-copy p { opacity: .92; }
+    .feature-list { display: grid; gap: 14px; }
+    .feature-list div { background: #fff; border-radius: 20px; padding: 20px 22px; box-shadow: 0 12px 30px rgba(115,50,25,.08); border-left: 5px solid #b85c22; }
+    .feature-list strong { display: block; color: #7a231c; margin-bottom: 4px; }
+    .card { background: #fff; padding: 30px; border-radius: 22px; box-shadow: 0 16px 40px rgba(115,50,25,.08); border: 1px solid rgba(122,35,28,.08); transition: .25s; }
+    .card:hover { transform: translateY(-6px); }
+    .card-icon { width: 48px; height: 48px; border-radius: 16px; display: flex; align-items: center; justify-content: center; color: #fff; background: linear-gradient(135deg,#7a231c,#d88933); font-size: 24px; margin-bottom: 18px; }
+    .card h3 { font-size: 21px; margin-bottom: 12px; color: #7a231c; }
+    .card p, .card li { color: #666; }
+    .card ul { padding-left: 18px; }
+    .info-strip { display: grid; grid-template-columns: repeat(4,1fr); gap: 18px; margin-top: 32px; }
+    .info-item { padding: 20px; border-radius: 18px; background: #fff3e8; text-align: center; }
+    .info-item strong { display: block; color: #8d3b1e; font-size: 18px; margin-bottom: 4px; }
+    .timeline { position: relative; max-width: 900px; margin: 0 auto; }
+    .timeline::before { content: ""; position: absolute; left: 22px; top: 0; bottom: 0; width: 3px; background: linear-gradient(#7a231c,#d88933); border-radius: 999px; }
+    .timeline-item { position: relative; padding-left: 72px; margin-bottom: 34px; }
+    .timeline-dot { position: absolute; left: 7px; top: 3px; width: 34px; height: 34px; border-radius: 50%; background: #fff; border: 7px solid #9b3324; box-shadow: 0 0 0 6px #fff0e7; }
+    .timeline-box { background: #fff; padding: 24px 28px; border-radius: 20px; box-shadow: 0 12px 30px rgba(115,50,25,.08); }
+    .timeline-box h3 { color: #7a231c; margin-bottom: 8px; }
+    .stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 22px; }
+    .stat { background: linear-gradient(135deg,#6d241d,#c66a2b); color: #fff; border-radius: 24px; padding: 34px 20px; text-align: center; box-shadow: 0 18px 36px rgba(122,35,28,.2); }
+    .stat strong { display: block; font-size: 38px; margin-bottom: 6px; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .highlight { background: linear-gradient(135deg,#fff3e0,#fff7f0); border-radius: 26px; padding: 34px; box-shadow: 0 14px 34px rgba(115,50,25,.08); }
+    .highlight h3 { color: #7a231c; margin-bottom: 12px; font-size: 24px; }
+    .gallery { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .photo { height: 250px; border-radius: 20px; overflow: hidden; position: relative; background: #eee; color: #fff; box-shadow: 0 14px 34px rgba(115,50,25,.12); cursor: zoom-in; }
+    .photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: .35s; }
+    .photo:hover img { transform: scale(1.06); }
+    .photo::before { content: "点击查看大图"; position: absolute; top: 14px; right: 14px; z-index: 2; padding: 5px 10px; border-radius: 999px; background: rgba(0,0,0,.42); color: #fff; font-size: 12px; opacity: 0; transition: .25s; }
+    .photo:hover::before { opacity: 1; }
+    .photo-text { position: absolute; left: 0; right: 0; bottom: 0; padding: 48px 20px 18px; background: linear-gradient(transparent, rgba(0,0,0,.78)); }
+    .photo h3 { font-size: 21px; margin-bottom: 6px; }
+    .photo p { opacity: .92; font-size: 14px; line-height: 1.55; }
+    .quote-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 24px; }
+    .quote { background: #fff; border-left: 6px solid #9b3324; padding: 28px; border-radius: 18px; box-shadow: 0 14px 34px rgba(115,50,25,.08); color: #555; }
+    .quote strong { display: block; margin-top: 16px; color: #7a231c; }
+    .summary { background: linear-gradient(135deg,#fff3e0,#ffebe6); }
+    .summary-box { max-width: 920px; margin: 0 auto; background: rgba(255,255,255,.78); padding: 42px; border-radius: 26px; box-shadow: 0 16px 40px rgba(115,50,25,.08); text-align: center; }
+    .summary-box h2 { color: #7a231c; margin-bottom: 18px; font-size: 32px; }
+    footer { background: #301613; color: rgba(255,255,255,.82); padding: 34px 0; text-align: center; font-size: 14px; }
+    .back-top { position: fixed; right: 24px; bottom: 24px; width: 46px; height: 46px; border-radius: 50%; border: none; background: #7a231c; color: #fff; font-size: 22px; cursor: pointer; box-shadow: 0 10px 24px rgba(0,0,0,.2); display: none; }
+    .back-top.show { display: block; }
+    .lightbox { position: fixed; inset: 0; z-index: 999; background: rgba(0,0,0,.82); display: none; align-items: center; justify-content: center; padding: 24px; }
+    .lightbox.show { display: flex; }
+    .lightbox img { max-width: min(1000px, 92vw); max-height: 82vh; border-radius: 18px; box-shadow: 0 24px 70px rgba(0,0,0,.45); }
+    .lightbox button { position: absolute; top: 24px; right: 28px; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255,255,255,.36); background: rgba(255,255,255,.12); color: #fff; font-size: 24px; cursor: pointer; }
+    @media (max-width: 860px) { .nav { padding: 16px 0; align-items: flex-start; flex-direction: column; } .cards,.gallery,.stats,.quote-grid,.info-strip,.two-col,.feature-panel { grid-template-columns: 1fr; } section { padding: 64px 0; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="logo" href="#home"><span>硒</span>硒都黑猪实践调研</a>
+      <nav class="nav-links">
+        <a href="#about">项目简介</a>
+        <a href="#industry">产业现状</a>
+        <a href="#journey">实践记录</a>
+        <a href="#problems">现实困境</a>
+        <a href="#solutions">发展路径</a>
+        <a href="#summary">总结</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-content">
+        <span class="tag">大学生社会实践 · 特色农业产业调研</span>
+        <h1>寻访硒都黑猪<br />助力乡村产业振兴</h1>
+        <p>团队走进湖北建始，围绕硒都黑猪产业发展、散户养殖模式、市场销售困境与产业链建设路径开展实地访谈和资料整理，在基层调研中理解特色农业发展的现实逻辑。</p>
+        <div class="hero-meta">
+          <span>湖北建始</span>
+          <span>富硒农业</span>
+          <span>散户访谈</span>
+          <span>产业链调研</span>
+        </div>
+        <div class="hero-buttons">
+          <a class="btn btn-primary" href="#about">查看调研内容</a>
+          <a class="btn btn-outline" href="#solutions">了解发展建议</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-title">
+          <small>ABOUT</small>
+          <h2>项目简介</h2>
+          <p>本网页根据实践记录《4_整合.txt》整理，将原始访谈资料转化为适合展示的宣传网页内容。</p>
+        </div>
+        <div class="cards">
+          <div class="card"><div class="card-icon">源</div><h3>调研背景</h3><p>建始地区土壤、水源含硒，硒元素有益人体健康，当地因地制宜培育富硒黑猪，逐步形成具有地方辨识度的特色农产品。</p></div>
+          <div class="card"><div class="card-icon">问</div><h3>调研问题</h3><p>团队重点关注硒都黑猪的发展现状、肉质优势、销售渠道、政策支持、散户养殖模式以及当前市场环境下的产业困境。</p></div>
+          <div class="card"><div class="card-icon">路</div><h3>调研目标</h3><p>通过访谈和资料整理，分析硒都黑猪产业如何在消费变化、成本压力和竞争加剧中寻找差异化品牌与产业链升级路径。</p></div>
+        </div>
+        <div class="info-strip">
+          <div class="info-item"><strong>实践主题</strong>硒都黑猪产业调研</div>
+          <div class="info-item"><strong>实践地点</strong>湖北建始</div>
+          <div class="info-item"><strong>调研对象</strong>养殖户/产业相关人员</div>
+          <div class="info-item"><strong>展示方向</strong>乡村振兴与特色农业</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="industry" style="background:#fff;">
+      <div class="container">
+        <div class="section-title">
+          <small>INDUSTRY</small>
+          <h2>硒都黑猪产业现状</h2>
+          <p>从实践记录看，硒都黑猪的核心价值主要体现在富硒资源、品种特性、饲养方式和较长养殖周期带来的肉质差异。</p>
+        </div>
+        <div class="two-col">
+          <div class="highlight">
+            <h3>肉质优势：细腻与香味</h3>
+            <p>被访谈者认为，肉质“好”的标准主要包括肉质细腻、肌间脂肪沉淀较多。影响肉质的因素包括猪种基因、饲养方式和饲养周期。硒都黑猪养殖周期较长，至少可达8个月以上，周期越长，肌肉纤维越细，脂肪沉淀越充分，风味也更明显。</p>
+          </div>
+          <div class="highlight">
+            <h3>富硒特色：地方资源转化</h3>
+            <p>建始依托含硒土壤和水源，培育富硒黑猪。记录中提到，硒都黑猪已通过基因检测，不同部位含硒量不同，但每公斤均高于国家标准中每公斤0.18毫克的含硒参考值，具备差异化品牌基础。</p>
+          </div>
+        </div>
+        <div class="stats" style="margin-top:28px;">
+          <div class="stat"><strong>8月+</strong>基础养殖周期</div>
+          <div class="stat"><strong>10月</strong>散户粮食猪周期</div>
+          <div class="stat"><strong>0.18mg/kg</strong>含硒参考标准</div>
+          <div class="stat"><strong>3年</strong>武汉市场销售基础</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="journey">
+      <div class="container">
+        <div class="section-title">
+          <small>RECORD</small>
+          <h2>实践记录整理</h2>
+          <p>网页将访谈材料整理为“产业了解—散户访谈—问题分析—路径建议”的调研脉络。</p>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-box"><h3>第一阶段：了解硒都黑猪发展情况</h3><p>团队梳理硒都黑猪的来历、肉质特点、销售渠道、销售价格和政策帮扶情况，认识到富硒黑猪是地方资源与特色农业结合的产物。</p></div></div>
+          <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-box"><h3>第二阶段：访谈散户刘静</h3><p>刘静大学毕业后曾在武汉工作，返乡后开始引进硒都黑猪养殖。目前养殖黑猪20余头，饲料主要来自自种玉米和红薯叶，养殖周期约10个月，并通过抖音直播销售腊肉等产品。</p></div></div>
+          <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-box"><h3>第三阶段：访谈散户罗来兴</h3><p>罗来兴在示范基地带动下开始养猪，当前养殖二十多头黑猪和十几头其他猪种。他通过自种玉米、红薯叶降低饲料成本，并建设化粪池，将猪粪返田施肥，形成绿色循环农业模式。</p></div></div>
+          <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-box"><h3>第四阶段：分析产业困境与发展机会</h3><p>团队进一步整理市场消费萎缩、资金周转、销售渠道不足、品牌竞争力下降等问题，并关注通过差异化品牌和产业链建设突破困境的可能性。</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="problems" style="background:#fff;">
+      <div class="container">
+        <div class="section-title">
+          <small>CHALLENGES</small>
+          <h2>现实困境</h2>
+          <p>硒都黑猪具有地方特色和品质优势，但在市场变化和产业链不完善的背景下，仍面临不少现实压力。</p>
+        </div>
+        <div class="cards">
+          <div class="card"><div class="card-icon">市</div><h3>市场销售压力</h3><p>记录显示，去年养殖场月产猪一百多头，今年大约四十多头；销售量由去年一天两三头下降到今年一天约一头，市场消费能力和销售速度均受到影响。</p></div>
+          <div class="card"><div class="card-icon">钱</div><h3>成本与资金周转</h3><p>散户反映，今年黑猪售价接近成本线，养殖周期越长，饲料和资金占用压力越明显。市场不好销售时，部分散养户会减少或暂停继续养殖。</p></div>
+          <div class="card"><div class="card-icon">链</div><h3>产业链不够强</h3><p>硒都黑猪已有一定销售基础，但分割、加工、冷鲜配送、预制菜、门店展示等链条仍需进一步打通，否则容易出现优质产品卖不出好价格的问题。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="solutions">
+      <div class="container">
+        <div class="section-title">
+          <small>SOLUTIONS</small>
+          <h2>发展路径建议</h2>
+          <p>根据实践记录，硒都黑猪应对困境的关键在于打造差异化品牌，并在此基础上完善产业链。</p>
+        </div>
+        <div class="cards">
+          <div class="card"><div class="card-icon">品</div><h3>打造差异化品牌</h3><ul><li>突出“富硒”特色，强化地方资源标识。</li><li>强调“无抗”养殖，回应消费者健康需求。</li><li>坚持粮食猪、生态饲养，形成品质卖点。</li></ul></div>
+          <div class="card"><div class="card-icon">销</div><h3>拓宽销售渠道</h3><ul><li>线上可借助抖音直播、电商平台销售腊肉、熟食等产品。</li><li>线下可对接冷鲜门店、学校食堂、连锁店等稳定客户。</li><li>探索跑山猪、熟食猪等不同消费场景。</li></ul></div>
+          <div class="card"><div class="card-icon">厂</div><h3>完善加工链条</h3><ul><li>建设分割车间，分类处理不同部位肉品。</li><li>将滞销部分加工为预制菜、卤菜、扣肉、腊肉等产品。</li><li>打造100—200平方米样板店，集展示、宣传、销售于一体。</li></ul></div>
+        </div>
+        <div class="highlight" style="margin-top:28px;">
+          <h3>产业链升级设想</h3>
+          <p>实践记录中提出，可以由供应链环节带动分割、销售和加工体系建设：主营肉品进入冷鲜门店、学校食堂等渠道，剩余部位进入中央厨房制作熟食、预制菜和季节性腊肉，再通过样板店集中展示品牌形象。待模式成熟后，可回头带动老百姓按照规范养猪，并将样板店经营模式复制到其他地区。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="conclusions">
+      <div class="container">
+        <div class="section-title">
+          <small>CONCLUSIONS</small>
+          <h2>研究结论</h2>
+          <p>在实地访谈和资料整理的基础上，团队将硒都黑猪产业发展的关键发现概括为三点。</p>
+        </div>
+        <div class="feature-panel">
+          <div class="feature-copy">
+            <h3>从“地方特产”走向“产业品牌”</h3>
+            <p>硒都黑猪具备富硒资源、肉质风味和生态饲养等优势，但要真正转化为稳定收益，还需要让品牌、渠道、加工和标准化养殖共同发力。</p>
+          </div>
+          <div class="feature-list">
+            <div><strong>优势基础清晰</strong>富硒、无抗、粮食猪构成差异化卖点，能够回应健康消费需求。</div>
+            <div><strong>现实压力突出</strong>市场消费萎缩、销售渠道有限、资金周转压力影响散户继续投入。</div>
+            <div><strong>升级方向明确</strong>通过分割车间、中央厨房、样板店和稳定客户渠道，推动产业链补强。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" style="background:#fff;">
+      <div class="container">
+        <div class="section-title">
+          <small>HIGHLIGHTS</small>
+          <h2>调研影像</h2>
+          <p>结合实地照片展示产地品牌、养殖现场、农户访谈、市场走访和团队风采，增强网页的真实感和现场感。</p>
+        </div>
+        <div class="gallery">
+          <div class="photo">
+            <img src="images/0401b01bce46992e28eb30dcd23f4ad2.jpeg" alt="硒都黑猪农特产品宣传广告牌">
+            <div class="photo-text"><h3>产地品牌实拍</h3><p>恩施建始硒都黑猪农特产品宣传牌，呈现地方特色品牌形象。</p></div>
+          </div>
+          <div class="photo">
+            <img src="images/cf1a15db84536e789d3801b5d8dbfc0c.jpeg" alt="乡村黑猪养殖场景">
+            <div class="photo-text"><h3>黑猪养殖现场</h3><p>走进散户猪舍，观察硒都黑猪养殖环境和育成情况。</p></div>
+          </div>
+          <div class="photo">
+            <img src="images/5c44aaa24dd503959afe8abb6125cffe.jpeg" alt="实践队员投喂黑猪">
+            <div class="photo-text"><h3>体验饲喂过程</h3><p>实践队员参与投喂，近距离了解粮食猪和青饲料饲养方式。</p></div>
+          </div>
+          <div class="photo">
+            <img src="images/6b1c9c763822808b1505a029ec4ed1ce.jpeg" alt="乡村生猪养殖实地调研">
+            <div class="photo-text"><h3>访谈养殖农户</h3><p>与当地养殖户交流，记录散户养殖模式、成本和销售情况。</p></div>
+          </div>
+          <div class="photo">
+            <img src="images/3070ed0c2cab9ad50236997fb7b3ad73.jpeg" alt="超市生鲜肉品实地调研">
+            <div class="photo-text"><h3>肉品市场走访</h3><p>在超市生鲜区观察肉类销售和消费终端，补充产业链调研视角。</p></div>
+          </div>
+          <div class="photo">
+            <img src="images/26eabf1794100ff878074cd97028e9dc.jpeg" alt="悦活里社会实践调研团队留影">
+            <div class="photo-text"><h3>实践团队留影</h3><p>调研成员在实地走访点合影，记录社会实践足迹。</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="feelings">
+      <div class="container">
+        <div class="section-title">
+          <small>THOUGHTS</small>
+          <h2>实践思考</h2>
+          <p>通过这次调研，团队对乡村特色产业发展的机会与难点有了更具体的认识。</p>
+        </div>
+        <div class="quote-grid">
+          <div class="quote">“特色产业的发展不能只依靠产品本身，还需要稳定的销售渠道、品牌信任和完善的产业链支撑。”<strong>—— 关于产业链的思考</strong></div>
+          <div class="quote">“散户养殖既有灵活性，也面临资金、技术和市场风险。示范基地带动、技术指导和销售帮扶对散户非常重要。”<strong>—— 关于散户养殖的思考</strong></div>
+          <div class="quote">“富硒黑猪的价值不只在价格上，更在于地方资源、绿色养殖和健康消费需求之间的结合。”<strong>—— 关于品牌价值的思考</strong></div>
+          <div class="quote">“真正走进基层后，才能看到农业产业发展背后的成本、周期、风险和农户的现实选择。”<strong>—— 关于社会实践的感悟</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="summary" id="summary">
+      <div class="container">
+        <div class="summary-box">
+          <h2>总结展望</h2>
+          <p>本次社会实践围绕建始硒都黑猪产业展开，从产业来历、肉质优势、销售渠道、散户养殖模式到现实困境和发展路径进行了系统整理。调研显示，硒都黑猪具备富硒、无抗、粮食饲养等差异化品牌基础，但仍需在市场销售、资金周转、产品加工和产业链协同方面持续发力。未来，若能进一步完善供应链、加工链和品牌展示体系，将更有助于把地方特色资源转化为乡村振兴的持续动力。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container"><p>© 2026 大学生社会实践宣传网页 | 寻访硒都黑猪 · 助力乡村产业振兴</p></div>
+  </footer>
+
+  <button class="back-top" id="backTop" title="返回顶部">↑</button>
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button id="closeLightbox" title="关闭">×</button>
+    <img id="lightboxImg" src="" alt="调研照片大图">
+  </div>
+  <script>
+    const backTop = document.getElementById('backTop');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 360) backTop.classList.add('show');
+      else backTop.classList.remove('show');
+    });
+    backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    const revealItems = document.querySelectorAll('section, .card, .timeline-item, .photo, .quote, .highlight, .stat');
+    revealItems.forEach(item => item.classList.add('reveal'));
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.12 });
+    revealItems.forEach(item => observer.observe(item));
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    document.querySelectorAll('.photo img').forEach(img => {
+      img.addEventListener('click', () => {
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightbox.classList.add('show');
+      });
+    });
+    document.getElementById('closeLightbox').addEventListener('click', () => lightbox.classList.remove('show'));
+    lightbox.addEventListener('click', event => {
+      if (event.target === lightbox) lightbox.classList.remove('show');
+    });
+  </script>
+</body>
+</html>
